@@ -1,0 +1,37 @@
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int countVowels(char str[])
+{
+    int i, count = 0;
+    char ch;
+
+    for(i = 0; str[i] != '\0'; i++)
+    {
+        ch = tolower((unsigned char)str[i]);
+
+        if(ch == 'a' || ch == 'e' || ch == 'i' ||
+           ch == 'o' || ch == 'u')
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+int main()
+{
+    char str[100];
+    int result;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    result = countVowels(str);
+
+    printf("Number of vowels = %d", result);
+
+    return 0;
+}
